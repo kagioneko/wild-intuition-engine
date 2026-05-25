@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wild-intuition-engine"
+version = "0.1.0"
+description = "Controlled chaos for stuck LLM agents — sample low-probability hunches from the latent sea"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov"]
+
+[project.scripts]
+wie-server = "wild_intuition.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wild_intuition"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
